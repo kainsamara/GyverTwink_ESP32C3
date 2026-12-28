@@ -1,0 +1,12 @@
+# gyvertwink v2.x - разметка flash 4 МБ с двумя OTA-слотами.
+# Смещения nvs/otadata/app0 совпадают с прежней no_ota.csv: NVS
+# (настройки, WiFi, MQTT, сертификат, карта диодов) переживает
+# перепрошивку по проводу. app0/app1 по 0x1E0000 = 1966080 байт -
+# лимит образа (проверка esptool в AGENTS.md). coredump - у конца
+# flash; промежуток 0x3D0000-0x3F0000 не размечен.
+# Name,     Type, SubType,  Offset,   Size
+nvs,        data, nvs,      0x9000,   0x5000
+otadata,    data, ota,      0xe000,   0x2000
+app0,       app,  ota_0,    0x10000,  0x1E0000
+app1,       app,  ota_1,    0x1F0000, 0x1E0000
+coredump,   data, coredump, 0x3F0000, 0x10000
